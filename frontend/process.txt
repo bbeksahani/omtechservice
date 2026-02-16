@@ -1,0 +1,7 @@
+
+1. To run local host
+open folder in vs code
+open terminal and type "npm run dev"
+
+2. to stop localhost 
+click ctrl+c 
