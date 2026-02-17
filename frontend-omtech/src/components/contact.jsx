@@ -18,19 +18,31 @@ const Contact = () => {
         setIsSubmitting(true);
 
         try {
-            // Fake delay (simulate sending)
-            await new Promise((resolve) => setTimeout(resolve, 1500));
 
-            console.log("Form Data:", data);
+            const response = await fetch("http://localhost:5000/send", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify(data),
+            });
 
-            toast.success("Service request sent! We will contact you shortly.");
-            reset();
+            const result = await response.json();
+
+            if (response.ok) {
+                toast.success("Service request sent! We will contact you shortly.");
+                reset();
+            } else {
+                toast.error("Failed to send message");
+            }
+
         } catch (error) {
-            toast.error("Failed to send message. Please call directly.");
-        } finally {
-            setIsSubmitting(false);
+            toast.error("Server not running");
         }
+
+        setIsSubmitting(false);
     };
+
 
     return (
         <section id="contact" className="py-24 bg-gray-900 text-white relative overflow-hidden">
@@ -96,10 +108,10 @@ const Contact = () => {
                                 </div>
                                 <div>
                                     <p className="text-sm text-gray-400 mb-1">Contact Number</p>
-                                    <a href="tel:+9779860699807" className="text-2xl font-bold hover:text-yellow-400">
+                                    {/* <a href="tel:+9779860699807" className="text-2xl font-bold hover:text-yellow-400">
                                         +977 9860699807
-                                    </a>
-                                    <br />
+                                    </a> */}
+                                    {/* <br /> */}
                                     <a href="tel:+9779841394939" className="text-2xl font-bold hover:text-yellow-400">
                                         +977 9841394939
                                     </a>
