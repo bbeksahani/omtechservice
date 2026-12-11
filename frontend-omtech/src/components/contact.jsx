@@ -114,6 +114,11 @@ const Contact = () => {
                                     {/* <br /> */}
                                     <a href="tel:+9779841394939" className="text-2xl font-bold hover:text-yellow-400">
                                         +977 9841394939
+                                        <br />
+                                    </a>
+                                    <a href="tel:+9779860699807" className="text-2xl font-bold hover:text-yellow-400">
+                                        +977 9860699807
+                                        <br />
                                     </a>
                                 </div>
                             </div>

@@ -1,6 +1,10 @@
 
 1. To run local host
 open folder in vs code
+
+npm start for backend folder
+
+
 open terminal and type "npm run dev"
 
 2. to stop localhost 

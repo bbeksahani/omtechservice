@@ -1,6 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, ChevronRight, Zap, ShieldCheck } from "lucide-react";
+import { ArrowRight, ChevronRight, Zap, ShieldCheck, Siren } from "lucide-react";
 import logo from "../assets/logo.png";
 import image from "../assets/heroImage.png";
 
@@ -15,7 +15,7 @@ const Hero = () => {
             <div className="absolute top-20 right-20 -z-10 w-64 h-64 bg-yellow-200/20 rounded-full blur-3xl animate-pulse" />
 
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="grid lg:grid-cols-2 gap-12 items-center">
+                <div className="grid lg:grid-cols-2 gap-12">
 
                     {/* LEFT CONTENT */}
                     <motion.div
@@ -24,7 +24,7 @@ const Hero = () => {
                         transition={{ duration: 0.6 }}
                     >
                         {/* Logo + Name */}
-                        <div className="flex flex-col sm:flex-row sm:items-center gap-6 mb-8">
+                        {/* <div className="flex flex-col sm:flex-row sm:items-center gap-6 mb-8">
                             <div className="flex items-center gap-3">
                                 <img
                                     src={logo}
@@ -45,7 +45,7 @@ const Hero = () => {
                                 <Zap className="w-4 h-4 text-yellow-500" />
                                 Authorized Service Provider
                             </div>
-                        </div>
+                        </div> */}
 
                         {/* Heading */}
                         <h1 className="text-3xl md:text-4xl font-extrabold text-gray-900 leading-tight mb-6">
@@ -55,10 +55,16 @@ const Hero = () => {
                         </h1>
 
                         {/* Description */}
-                        <p className="text-lg text-gray-600 mb-8 max-w-lg leading-relaxed">
-                            Om Tech & Services provides expert electrical installations,
-                            repairs, and maintenance. Licensed electricians committed to
-                            safety and quality work.
+                        <p className="text-lg text-gray-600 mb-8 max-w-lg leading-relaxed text-left md:text-justify hyphens-auto">
+                            {/* <span className="font-bold">Om Tech & Services</span> powers industries with smart, safe and dependable electrical solutions. From <span className="font-bold">Panel automation</span> to <span className="font-bold">Panel Board setup</span>, <span className="font-bold">Industrial plant setup</span>, <span className="font-bold">maintenance</span> and <span className="font-bold">genuine electrical parts</span>, we deliver everything under one roof.
+                            <br />
+                            <br />
+                            Our dedicated team works closely with you, offering expert guidance at every step to keep your machines running smoothly, reduce downtime and help your business grow with confidence. */}
+
+                            <span className="font-bold">Om Tech & Services</span> provides electrical engineering, installation, and maintenance solutions for industrial and commercial facilities. Our services include <span className="font-bold">control panel assembly</span>, <span className="font-bold">panel board installation</span>, <span className="font-bold">industrial electrical installations</span>, <span className="font-bold">preventive maintenance</span>, and the supply of <span className="font-bold">quality electrical components</span>.
+                            <br />
+                            <br />
+                            Our team delivers practical, safety-focused solutions to improve equipment reliability, minimise downtime, and ensure efficient facility operations.
                         </p>
 
                         {/* Buttons */}
@@ -83,11 +89,9 @@ const Hero = () => {
                         {/* Bottom Info */}
                         <div className="mt-10 flex items-center gap-6 text-sm text-gray-500">
                             <div className="flex items-center gap-2 text-green-600 font-semibold">
-                                <ShieldCheck className="w-5 h-5" />
-                                <span>Licensed & Insured</span>
+                                <Siren className="w-5 h-5" />
+                                <span>Available 24/7 for Emergencies</span>
                             </div>
-                            <div className="w-px h-4 bg-gray-300" />
-                            <p>Available 24/7 for Emergencies</p>
                         </div>
                     </motion.div>
 

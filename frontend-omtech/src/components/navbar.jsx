@@ -1,3 +1,4 @@
+
 import React, { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import logo from '../assets/logo.png';
@@ -7,22 +8,29 @@ const Navbar = () => {
 
     const navLinks = [
         { name: 'Home', href: '#home' },
-        { name: 'Services', href: '#services' },
         { name: 'About', href: '#about' },
-        { name: 'Contact', href: '#contact' },
+        { name: 'Services', href: '#services' },
     ];
+
+    const handleHomeClick = () => {
+        setIsOpen(false);
+    };
 
     return (
         <nav className="fixed top-0 left-0 w-full z-50 bg-white/95 backdrop-blur-md border-b border-gray-200 shadow-sm">
 
-            <div className="max-w-6xl mx-auto px-3 sm:px-4 lg:px-6">
+            <div className="max-w-7.5xl mx-auto px-3 sm:px-4 lg:px-6">
 
                 {/* Main Navbar */}
                 <div className="flex justify-between items-center py-1">
 
-                    {/* Logo + Company Name */}
-                    <div className="flex items-center gap-3">
-
+                    {/* Clickable Logo + Company Name */}
+                    <a
+                        href="#home"
+                        onClick={handleHomeClick}
+                        aria-label="OM Tech & Services - Home"
+                        className="flex items-center gap-3 cursor-pointer"
+                    >
                         <img
                             src={logo}
                             alt="Om tech & services"
@@ -32,8 +40,7 @@ const Navbar = () => {
                         <span className="text-2xl md:text-3xl font-extrabold tracking-tight text-gray-900 leading-none">
                             Om Tech <span className="text-yellow-600">& Services</span>
                         </span>
-
-                    </div>
+                    </a>
 
                     {/* Desktop Menu */}
                     <div className="hidden md:flex items-center space-x-7">
@@ -48,12 +55,12 @@ const Navbar = () => {
                             </a>
                         ))}
 
-                        {/* Call Button */}
+                        {/* Contact Button */}
                         <a
-                            href="tel:+9779860699807"
-                            className="bg-gray-900 text-white px-5 py-2 rounded-full text-sm font-semibold hover:bg-yellow-600 transition-all shadow-md hover:shadow-lg"
+                            href="#contact"
+                            className="bg-gray-900 text-white px-5 py-2 rounded-full text-md font-semibold hover:bg-yellow-600 transition-all shadow-md hover:shadow-lg"
                         >
-                            Call: +977 9860699807
+                            Contact
                         </a>
 
                     </div>
@@ -62,6 +69,8 @@ const Navbar = () => {
                     <div className="md:hidden">
                         <button
                             onClick={() => setIsOpen(!isOpen)}
+                            aria-label="Toggle navigation menu"
+                            aria-expanded={isOpen}
                             className="p-2 text-gray-700 hover:text-yellow-600 transition-colors"
                         >
                             {isOpen ? (
@@ -94,6 +103,7 @@ const Navbar = () => {
                         <div className="pt-3">
                             <a
                                 href="tel:+9779860699807"
+                                onClick={() => setIsOpen(false)}
                                 className="block w-full text-center bg-yellow-500 text-white px-5 py-3 rounded-lg text-base font-semibold"
                             >
                                 Call: +977 9860699807
@@ -103,6 +113,7 @@ const Navbar = () => {
                     </div>
                 </div>
             )}
+
         </nav>
     );
 };
